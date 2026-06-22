@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Fleet On Road | CodeScript</title>
+    <meta name="description"
+        content="Plataforma cloud de rastreamento veicular, telemetria e gestão de frotas customizável para sua operação. Não somos mais uma plataforma white-label comum.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="tech-grid-overlay"></div>
+
+    <!-- ==========================================
+         HEADER / NAVIGATION
+         ========================================== -->
+    <header class="main-header" id="main-header">
+        <div class="container header-container">
+            <a href="#" class="logo" id="header-logo" aria-label="My Fleet On Road Logo">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="6" fill="none" />
+                    <line x1="50" y1="50" x2="80" y2="30" stroke="currentColor" stroke-width="6"
+                        stroke-linecap="round" />
+                    <line x1="50" y1="50" x2="65" y2="70" stroke="currentColor" stroke-width="6"
+                        stroke-linecap="round" />
+                    <circle cx="50" cy="50" r="6" fill="currentColor" />
+                </svg>
+                <span>My Fleet <span style="color: var(--color-neon-cyan);">On Road</span></span>
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="navigation-menu">
+                    <li><a href="#hero">Home</a></li>
+                    <li class="nav-separator">•</li>
+                    <li><a href="#manifesto">Manifesto</a></li>
+                    <li class="nav-separator">•</li>
+                    <li><a href="#proposta">A Proposta</a></li>
+                    <li class="nav-separator">•</li>
+                    <li><a href="#impl">Implantação</a></li>
+                </ul>
+            </nav>
+
+            <button class="menu-trigger" id="mobile-menu-toggle" aria-label="Abrir Menu">
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section class="hero-section" id="hero" aria-label="Seção principal">
+
+        <!-- Route SVG Background Animation -->
+        <svg class="hero-route-svg" id="hero-route-svg" aria-hidden="true" viewBox="0 0 1440 900"
+            preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <!-- Main route path -->
+            <path id="hero-route-path" class="hero-route-line"
+                d="M 160,780 C 240,680 320,620 480,540 C 600,480 720,460 900,400 C 1050,350 1200,300 1380,220"
+                fill="none" stroke="var(--color-neon-cyan)" stroke-width="1.2" stroke-linecap="round" />
+            <!-- Route nodes -->
+            <circle id="hero-node-1" class="hero-route-node" cx="160" cy="780" r="4" fill="var(--color-neon-cyan)" />
+            <circle id="hero-node-2" class="hero-route-node" cx="480" cy="540" r="4" fill="var(--color-neon-cyan)" />
+            <circle id="hero-node-3" class="hero-route-node" cx="900" cy="400" r="4" fill="var(--color-neon-cyan)" />
+            <circle id="hero-node-4" class="hero-route-node" cx="1380" cy="220" r="4" fill="var(--color-neon-cyan)" />
+            <!-- Travelling dot -->
+            <circle id="hero-route-dot" class="hero-route-traveller" cx="160" cy="780" r="4"
+                fill="var(--color-neon-cyan)" />
+            <!-- Node labels -->
+            <text id="hero-label-1" class="hero-route-label" x="138" y="810">MONITORAMENTO</text>
+            <text id="hero-label-2" class="hero-route-label" x="458" y="570">TELEMETRIA</text>
+            <text id="hero-label-3" class="hero-route-label" x="878" y="430">INTEGRAÇÃO</text>
+            <text id="hero-label-4" class="hero-route-label" x="1290" y="250">SEU MÓDULO</text>
+        </svg>
+
+        <!-- Subtle glow -->
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <!-- Main hero content -->
+        <div class="container hero-content">
+            <div class="hero-grid-layout">
+                <div class="hero-main">
+                    <span class="hero-eyebrow" id="hero-eyebrow">MY FLEET ON ROAD · BY CODESCRIPT</span>
+
+                    <h1 class="hero-title" id="main-title" aria-label="A plataforma que se adapta à sua operação.">
+                        <span class="hero-title-line"><span class="hero-title-inner">A PLATAFORMA QUE</span></span>
+                        <span class="hero-title-line"><span class="hero-title-inner">SE ADAPTA À</span></span>
+                        <span class="hero-title-line"><span class="hero-title-inner"><span class="hero-title-accent">SUA
+                                    OPERAÇÃO.</span></span></span>
+                    </h1>
+
+                    <p class="hero-counterpoint" id="hero-counterpoint">Não o contrário.</p>
+
+                    <p class="hero-description" id="hero-description">
+                        A nova geração do rastreamento veicular, com uma base robusta e capacidade real de
+                        personalização para evoluir junto com a sua operação.
+                    </p>
+
+                    <div class="hero-actions cta-group" id="hero-actions">
+                        <a href="#impl" class="btn-primary" id="hero-cta-demo">
+                            Agendar demonstração
+                            <span class="btn-arrow">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 19L19 5M19 5H9M19 5V15" />
+                                </svg>
+                            </span>
+                        </a>
+                        <a href="#proposta" class="btn-secondary" id="hero-cta-explore">
+                            Conhecer a plataforma
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual-container">
+                    <!-- Glassmorphism Telemetry Widget -->
+                    <div class="hero-telemetry-widget" id="hero-widget">
+                        <div class="widget-header">
+                            <div class="widget-status">
+                                <span class="pulse-dot"></span>
+                                <span class="status-text">OPERACIONAL</span>
+                            </div>
+                            <div class="widget-meta">DATALINK // UP</div>
+                        </div>
+
+                        <div class="widget-main-stat">
+                            <div class="stat-label">DISPOSITIVOS CONECTADOS</div>
+                            <div class="stat-val" id="hero-connected-count">1.482</div>
+                        </div>
+
+                        <div class="widget-charts">
+                            <div class="chart-item">
+                                <span class="chart-label">LATÊNCIA</span>
+                                <span class="chart-val">12ms</span>
+                                <div class="latency-bars" id="hero-latency-bars">
+                                    <span style="height: 40%"></span>
+                                    <span style="height: 55%"></span>
+                                    <span style="height: 35%"></span>
+                                    <span style="height: 60%"></span>
+                                    <span style="height: 80%"></span>
+                                    <span style="height: 45%"></span>
+                                    <span style="height: 70%"></span>
+                                    <span style="height: 50%"></span>
+                                </div>
+                            </div>
+                            <div class="chart-item">
+                                <span class="chart-label">REQUISIÇÕES/S</span>
+                                <span class="chart-val" id="hero-req-sec">842/s</span>
+                                <div class="req-sparkline">
+                                    <svg viewBox="0 0 100 30" class="sparkline-svg">
+                                        <path id="hero-sparkline-path" d="M0,25 Q15,10 30,20 T60,5 T90,22 T100,10"
+                                            fill="none" stroke="var(--color-neon-cyan)" stroke-width="1.5" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="widget-feed">
+                            <div class="feed-title">LOG DE EVENTOS EM TEMPO REAL</div>
+                            <div class="feed-items" id="hero-event-feed">
+                                <div class="feed-item">
+                                    <span class="feed-time">18:04:12</span>
+                                    <span class="feed-desc">VEIC-04 // Ignição Ligada</span>
+                                </div>
+                                <div class="feed-item">
+                                    <span class="feed-time">18:04:09</span>
+                                    <span class="feed-desc">FROTA-A // Entrada de Cerca</span>
+                                </div>
+                                <div class="feed-item">
+                                    <span class="feed-time">18:04:01</span>
+                                    <span class="feed-desc">VEIC-18 // Transmissão OK</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-footer" id="hero-footer" aria-label="Atributos da plataforma">
+                <div class="hero-footer-line" aria-hidden="true"></div>
+                <div class="hero-footer-attrs">
+                    <span class="hero-footer-attr">Rastreamento</span>
+                    <span class="hero-footer-sep" aria-hidden="true">·</span>
+                    <span class="hero-footer-attr">Telemetria</span>
+                    <span class="hero-footer-sep" aria-hidden="true">·</span>
+                    <span class="hero-footer-attr">Integrações</span>
+                    <span class="hero-footer-sep" aria-hidden="true">·</span>
+                    <span class="hero-footer-attr">Evolução contínua</span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ==========================================
+         MANIFESTO SECTION
+         ========================================== -->
+    <section class="manifesto-section" id="manifesto">
+        <div class="manifesto-sticky-wrapper">
+            <canvas class="manifesto-canvas" id="manifesto-particles-canvas"></canvas>
+            <div class="container manifesto-grid">
+                <div class="manifesto-header">
+                    <span class="section-tag">Manifesto</span>
+                    <h2 class="manifesto-title">Não somos mais uma plataforma White-Label.</h2>
+                    <p class="manifesto-desc">
+                        White-label troca logo.<br>
+                        <strong>Nós adaptamos operação.</strong>
+                    </p>
+                    <p class="manifesto-desc" style="font-size: 1rem;">
+                        O My Fleet On Road nasce para empresas de rastreamento que precisam ir além do padrão:
+                        relatórios próprios, fluxos específicos, integrações, módulos exclusivos e uma plataforma que
+                        evolui junto com cada cliente.
+                    </p>
+                    <p class="manifesto-desc" style="font-size: 1rem;">
+                        Você não recebe apenas uma interface com a sua marca. Você recebe uma base tecnológica pronta
+                        para crescer com a sua operação.
+                    </p>
+                </div>
+
+                <div class="manifesto-scroller" id="manifesto-phrases-group">
+                    <div class="manifesto-sentence active" data-phrase="1">Não é só trocar logo.</div>
+                    <div class="manifesto-sentence" data-phrase="2">Não é igual para todos.</div>
+                    <div class="manifesto-sentence" data-phrase="3">Não é uma plataforma engessada.</div>
+                    <div class="manifesto-sentence" data-phrase="4">É a sua operação em software.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         A DOR DO MERCADO
+         ========================================== -->
+    <section class="dor-section" id="dor">
+        <canvas class="dor-canvas" id="dor-particles-canvas"></canvas>
+        <div class="container">
+            <div class="dor-header">
+                <span class="section-tag">A dor do mercado</span>
+                <h2 class="dor-title">Plataformas iguais limitam empresas diferentes.</h2>
+                <p class="dor-desc">
+                    Empresas de rastreamento estão vendendo para clientes cada vez mais exigentes. O básico já não é
+                    suficiente.
+                    Hoje, as operações precisam de alertas específicos, relatórios personalizados, controle de jornada,
+                    telemetria, integrações, aplicativos, câmeras, automações e respostas rápidas para novas demandas
+                    comerciais.
+                    O problema é que plataformas convencionais nem sempre acompanham esse ritmo.
+                </p>
+            </div>
+
+            <div class="dor-grid" id="dor-cards-container">
+                <!-- Card 1 -->
+                <div class="dor-card">
+                    <span class="dor-card-tag">Cliente pediu um relatório novo?</span>
+                    <p class="dor-card-text">
+                        A plataforma precisa permitir evolução rápida.
+                    </p>
+                    <div class="dor-card-pulse"></div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="dor-card">
+                    <span class="dor-card-tag">Precisa integrar com um ERP?</span>
+                    <p class="dor-card-text">
+                        A operação não pode depender de processos manuais.
+                    </p>
+                    <div class="dor-card-pulse"></div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="dor-card">
+                    <span class="dor-card-tag">Surgiu uma demanda com telemetria, jornada ou câmera?</span>
+                    <p class="dor-card-text">
+                        O sistema precisa se adaptar à oportunidade comercial.
+                    </p>
+                    <div class="dor-card-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         A PROPOSTA (Dashboard Interativo)
+         ========================================== -->
+    <section class="proposta-section" id="proposta">
+        <div class="container">
+            <div class="proposta-header">
+                <span class="section-tag">A proposta</span>
+                <h2 class="dor-title" style="font-size: clamp(2.2rem, 3.5vw, 3.8rem);">Base pronta. Evolução sob medida.
+                </h2>
+            </div>
+
+            <div class="proposta-grid">
+                <div class="proposta-blocos" id="proposta-cards-list">
+                    <div class="proposta-bloco-card active" data-bloc="1">
+                        <h4>Monitoramento veicular</h4>
+                        <p>Visualização de veículos, histórico, eventos e operação em mapa.</p>
+                    </div>
+                    <div class="proposta-bloco-card" data-bloc="2">
+                        <h4>Central de monitoramento</h4>
+                        <p>Alertas, comandos, ocorrências, pânico, bloqueio e desbloqueio.</p>
+                    </div>
+                    <div class="proposta-bloco-card" data-bloc="3">
+                        <h4>Telemetria e dados</h4>
+                        <p>Coleta, leitura e análise de dados conforme os dispositivos homologados.</p>
+                    </div>
+                    <div class="proposta-bloco-card" data-bloc="4">
+                        <h4>Aplicativos</h4>
+                        <p>Experiência para gestor, condutor e operação.</p>
+                    </div>
+                    <div class="proposta-bloco-card" data-bloc="5">
+                        <h4>Integrações</h4>
+                        <p>Conexão com ERPs, dispositivos, gateways e sistemas externos.</p>
+                    </div>
+                    <div class="proposta-bloco-card" data-bloc="6">
+                        <h4>Personalização contínua</h4>
+                        <p>Novos módulos, relatórios e fluxos conforme a regra de negócio do cliente.</p>
+                    </div>
+                </div>
+
+                <!-- Interative Dashboard Mock -->
+                <div class="proposta-visualiser" id="dashboard-visualiser">
+                    <div class="dashboard-header">
+                        <div class="dash-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="dash-title" id="dash-panel-name">Painel: Monitoramento</div>
+                    </div>
+
+                    <div class="dashboard-content">
+                        <!-- Map Simulation Canvas -->
+                        <div class="dash-map-area" id="dashboard-map-wrapper">
+                            <canvas class="dash-map-canvas" id="dash-map-canvas"></canvas>
+                            <div class="dash-map-radial-scanner"></div>
+                        </div>
+
+                        <!-- Stats panel dynamically updated -->
+                        <div class="dash-telemetry" id="dash-telemetry-stats">
+                            <div class="telemetry-card">
+                                <div class="telemetry-card-title">Velocidade Média</div>
+                                <div class="telemetry-card-val" id="val-speed">84<span>km/h</span></div>
+                            </div>
+                            <div class="telemetry-card">
+                                <div class="telemetry-card-title">Eventos Ativos</div>
+                                <div class="telemetry-card-val" id="val-events">3</div>
+                            </div>
+
+                            <div class="alert-feed" id="dashboard-alerts-feed">
+                                <div class="alert-item">
+                                    <span>Alerta: Excesso Vel.</span>
+                                    <span>FROTA-A</span>
+                                </div>
+                                <div class="alert-item">
+                                    <span>Ignição Ligada</span>
+                                    <span>VEIC-08</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SVG Connecting Lines overlay -->
+                <div class="proposta-svg-container"
+                    style="position: absolute; inset: 0; pointer-events: none; z-index: 1;">
+                    <svg id="proposta-connecting-svg" style="width: 100%; height: 100%; overflow: visible;"></svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+         PRÓXIMA CAMADA (Wireframe & Layers)
+         ========================================== -->
+    <section class="camada-section" id="camada">
+        <div class="container camada-grid">
+
+            <!-- Wireframe Top-View Car -->
+            <div class="camada-visualiser" id="car-wireframe-wrapper">
+                <svg class="wireframe-car" viewBox="0 0 160 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Car Body Outline -->
+                    <rect x="25" y="30" width="110" height="240" rx="40" stroke="var(--color-neon-cyan)"
+                        stroke-width="2.5" />
+                    <rect x="20" y="70" width="120" height="120" rx="15" stroke="rgba(0, 240, 255, 0.4)"
+                        stroke-width="1.5" />
+                    <!-- Wheels -->
+                    <rect x="15" y="50" width="8" height="30" rx="3" fill="rgba(0, 240, 255, 0.5)" />
+                    <rect x="137" y="50" width="8" height="30" rx="3" fill="rgba(0, 240, 255, 0.5)" />
+                    <rect x="15" y="210" width="8" height="30" rx="3" fill="rgba(0, 240, 255, 0.5)" />
+                    <rect x="137" y="210" width="8" height="30" rx="3" fill="rgba(0, 240, 255, 0.5)" />
+                    <!-- Radar arc -->
+                    <path d="M50,30 A 30 30 0 0 1 110 30" stroke="var(--color-neon-cyan)" stroke-width="1.5"
+                        stroke-dasharray="3,3" />
+                </svg>
+
+                <!-- Glowing Nodes overlay -->
+                <div class="wireframe-node node-gps" id="node-1"></div>
+                <div class="wireframe-node node-telemetry" id="node-2"></div>
+                <div class="wireframe-node node-driver" id="node-3"></div>
+                <div class="wireframe-node node-camera" id="node-4"></div>
+                <div class="wireframe-node node-ai" id="node-5"></div>
+
+                <!-- Floating Telemetry Panels -->
+                <div class="telemetry-badge badge-gps" id="badge-1">
+                    <span class="telemetry-badge-title">GPS: CONNECTED</span>
+                    <span class="telemetry-badge-val">SPEED: 82km/h<br>LAT: -23.5505<br>LNG: -46.6333</span>
+                </div>
+                <div class="telemetry-badge badge-telemetry" id="badge-2">
+                    <span class="telemetry-badge-title">CAN-BUS: ACTIVE</span>
+                    <span class="telemetry-badge-val">RPM: 2450<br>TEMP: 88°C<br>ODOM: 124,510km</span>
+                </div>
+                <div class="telemetry-badge badge-driver" id="badge-3">
+                    <span class="telemetry-badge-title">DRIVER ID: OK</span>
+                    <span class="telemetry-badge-val">ID: #4812-A<br>NAME: Carlos M.<br>JORNADA: Ativa</span>
+                </div>
+                <div class="telemetry-badge badge-camera" id="badge-4">
+                    <span class="telemetry-badge-title">VIDEOSTREAM: ON</span>
+                    <span class="telemetry-badge-val">CAM 1: ROAD 1080P<br>FPS: 30 FPS<br>REC: ON SD-CARD</span>
+                </div>
+                <div class="telemetry-badge badge-ai" id="badge-5">
+                    <span class="telemetry-badge-title">AI SCORING</span>
+                    <span class="telemetry-badge-val">SCORE: 96/100<br>FATIGUE: NONE<br>RISK: LOW</span>
+                </div>
+            </div>
+
+            <!-- Scroll-triggered layer description -->
+            <div class="camada-layers" id="layers-text-container">
+                <div class="proposta-header">
+                    <span class="section-tag">Próxima camada</span>
+                    <h2 class="dor-title">Preparado para a próxima camada do rastreamento.</h2>
+                    <p class="dor-desc" style="margin-bottom: 1.5rem;">
+                        O futuro do rastreamento não está apenas em saber onde o veículo está.<br><br>
+                        Está em entender quem está conduzindo, como está conduzindo, quais eventos exigem atenção e
+                        quais dados ajudam a operação a tomar decisões melhores.
+                    </p>
+                    <p class="dor-desc" style="font-size: 0.95rem; opacity: 0.85;">
+                        Cada empresa tem um tipo de cliente, um tipo de frota e um tipo de desafio. Por isso, os módulos
+                        avançados podem ser analisados, homologados e desenvolvidos conforme a necessidade real da
+                        operação.
+                    </p>
+                </div>
+
+                <div class="layer-block active" data-layer="1">
+                    <span class="layer-num">Camada 01</span>
+                    <h4 class="layer-title">Localização e Posicionamento</h4>
+                    <p class="layer-desc">Dados de GPS, ignições, caminhos percorridos, status de velocidade e cercas
+                        virtuais.</p>
+                </div>
+
+                <div class="layer-block" data-layer="2">
+                    <span class="layer-num">Camada 02</span>
+                    <h4 class="layer-title">Telemetria Avançada</h4>
+                    <p class="layer-desc">Odômetro real, consumo, rotações (RPM), sensores de temperatura e acelerômetro
+                        embarcado.</p>
+                </div>
+
+                <div class="layer-block" data-layer="3">
+                    <span class="layer-num">Camada 03</span>
+                    <h4 class="layer-title">Identificação de Condutor</h4>
+                    <p class="layer-desc">Controle de motoristas via RFID, iButton ou teclado, associando a jornada ao
+                        veículo.</p>
+                </div>
+
+                <div class="layer-block" data-layer="4">
+                    <span class="layer-num">Camada 04</span>
+                    <h4 class="layer-title">Videotelemetria Embarcada</h4>
+                    <p class="layer-desc">Câmeras veiculares registrando infrações e eventos críticos no trânsito em
+                        tempo real.</p>
+                </div>
+
+                <div class="layer-block" data-layer="5">
+                    <span class="layer-num">Camada 05</span>
+                    <h4 class="layer-title">Inteligência Operacional</h4>
+                    <p class="layer-desc">Prevenção de acidentes, scoring do motorista e otimização automatizada de
+                        trajetos.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==========================================
+         COMO FUNCIONA A IMPLANTAÇÃO
+         ========================================== -->
+    <section class="impl-section" id="impl">
+        <div class="container">
+            <div class="dor-header">
+                <span class="section-tag">Método</span>
+                <h2 class="dor-title">Processo de implantação</h2>
+                <p class="dor-desc">
+                    Um fluxo planejado para estruturar o núcleo operacional e evoluir a plataforma de forma segura.
+                </p>
+            </div>
+
+            <div class="timeline-container" id="impl-timeline">
+                <div class="timeline-line-track"></div>
+                <div class="timeline-line-fill" id="timeline-indicator-line"></div>
+                <div class="timeline-vehicle-tracker" id="timeline-vehicle">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12,2L4,22L12,17L20,22Z" fill="currentColor" />
+                    </svg>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="timeline-item active">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-num">1. Diagnóstico</span>
+                        <p class="timeline-desc">Entendemos sua operação, seus clientes, seus dispositivos, relatórios
+                            atuais e principais dores.</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-num">2. Homologação</span>
+                        <p class="timeline-desc">Analisamos os equipamentos utilizados e avaliamos compatibilidade,
+                            comandos, eventos e dados disponíveis.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-num">3. Demonstração</span>
+                        <p class="timeline-desc">Liberamos um ambiente para teste, validação e entendimento da
+                            plataforma.</p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-num">4. Workshop de requisitos</span>
+                        <p class="timeline-desc">Mapeamos funcionalidades prioritárias, integrações, relatórios e regras
+                            específicas.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-num">5. Personalização</span>
+                        <p class="timeline-desc">Criamos uma fila de evolução para adaptar a plataforma à realidade da
+                            sua empresa.</p>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <span class="timeline-num">6. Implantação e evolução</span>
+                        <p class="timeline-desc">A plataforma entra em operação e segue evoluindo com o crescimento do
+                            cliente.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         DIFERENCIAIS & AUTORIDADE
+         ========================================== -->
+    <section class="dif-section" id="diferenciais">
+        <div class="container">
+            <div class="dor-header">
+                <span class="section-tag">Diferenciais</span>
+                <h2 class="dor-title">Por que o My Fleet On Road é diferente?</h2>
+            </div>
+
+            <div class="dif-grid" id="dif-cards-wrapper">
+
+                <!-- Diferencial 1 -->
+                <div class="dif-card">
+                    <div class="dif-card-inner">
+                        <div class="dif-card-front">
+                            <h4 class="dif-title">Não é apenas troca de logo</h4>
+                            <p class="dif-desc">A personalização vai além da interface. Ela chega nos módulos,
+                                relatórios, integrações e regras de negócio.</p>
+                        </div>
+                        <div class="dif-card-back">
+                            <h4 class="dif-title" style="color: var(--color-neon-cyan);">Customização real</h4>
+                            <p class="dif-desc" style="color: var(--color-text-white);">Adaptamos fluxos, painéis de
+                                dados, regras comerciais e relatórios, permitindo que a plataforma se encaixe
+                                perfeitamente na sua operação de rastreamento.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diferencial 2 -->
+                <div class="dif-card">
+                    <div class="dif-card-inner">
+                        <div class="dif-card-front">
+                            <h4 class="dif-title">Base pronta para acelerar</h4>
+                            <p class="dif-desc">Você não paga para construir o básico do zero. A plataforma já nasce com
+                                os principais recursos de rastreamento estruturados.</p>
+                        </div>
+                        <div class="dif-card-back">
+                            <h4 class="dif-title" style="color: var(--color-neon-cyan);">Menos time-to-market</h4>
+                            <p class="dif-desc" style="color: var(--color-text-white);">Nossa fundação de monitoramento
+                                veicular já está testada e homologada, restando apenas desenvolver os recursos que
+                                diferenciam seu negócio.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diferencial 3 -->
+                <div class="dif-card">
+                    <div class="dif-card-inner">
+                        <div class="dif-card-front">
+                            <h4 class="dif-title">Desenvolvimento contínuo</h4>
+                            <p class="dif-desc">Sua empresa conta com capacidade técnica para evoluir a plataforma
+                                conforme surgem novas demandas comerciais.</p>
+                        </div>
+                        <div class="dif-card-back">
+                            <h4 class="dif-title" style="color: var(--color-neon-cyan);">Evolução comercial</h4>
+                            <p class="dif-desc" style="color: var(--color-text-white);">Não perca contratos grandes por
+                                falta de recursos no sistema: nosso time de engenharia está sempre pronto para criar
+                                novas integrações e relatórios.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diferencial 4 -->
+                <div class="dif-card">
+                    <div class="dif-card-inner">
+                        <div class="dif-card-front">
+                            <h4 class="dif-title">Conhecimento real em rastreamento</h4>
+                            <p class="dif-desc">Da comunicação com dispositivos à arquitetura cloud, o projeto nasce de
+                                quem entende a operação técnica por trás do rastreamento.</p>
+                        </div>
+                        <div class="dif-card-back">
+                            <h4 class="dif-title" style="color: var(--color-neon-cyan);">Pilha robusta</h4>
+                            <p class="dif-desc" style="color: var(--color-text-white);">Oferecemos segurança em nuvem de
+                                alta disponibilidade, conexões resilientes para milhares de equipamentos e interfaces de
+                                alta performance.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diferencial 5 -->
+                <div class="dif-card">
+                    <div class="dif-card-inner">
+                        <div class="dif-card-front">
+                            <h4 class="dif-title">Projetos únicos por cliente</h4>
+                            <p class="dif-desc">Cada operação pode seguir sua própria linha de evolução, sem ficar presa
+                                ao mesmo pacote de funcionalidades de todos.</p>
+                        </div>
+                        <div class="dif-card-back">
+                            <h4 class="dif-title" style="color: var(--color-neon-cyan);">Independência</h4>
+                            <p class="dif-desc" style="color: var(--color-text-white);">Sua empresa avança em seu
+                                próprio ritmo e com as funcionalidades que fazem sentido estratégico para o seu
+                                portfólio de vendas.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Autoridade section -->
+        <div class="auth-section" id="auth-stats-container">
+            <div class="container auth-content-grid">
+                <div class="auth-text-left">
+                    <span class="section-tag">Autoridade</span>
+                    <h2 class="dor-title">Construído por quem vive rastreamento há anos.</h2>
+                    <p class="dor-desc" style="margin-top: 1.5rem;">
+                        O My Fleet On Road é uma iniciativa da CodeScript, empresa de tecnologia com 11 anos de mercado
+                        e experiência em soluções para rastreamento veicular, telemetria, integrações, mapas,
+                        infraestrutura, cloud e desenvolvimento de software sob medida.
+                    </p>
+                    <p class="dor-desc" style="margin-top: 1rem;">
+                        Nossa atuação combina produto, engenharia e personalização para transformar demandas
+                        operacionais em soluções reais.
+                    </p>
+                </div>
+                <div class="auth-stats-right">
+                    <div class="auth-stat-card">
+                        <div class="stat-num" data-val="11">0</div>
+                        <div class="stat-label">11 anos de CodeScript</div>
+                    </div>
+                    <div class="auth-stat-card">
+                        <div class="stat-word-anim">cloud</div>
+                        <div class="stat-label">Soluções cloud e integrações</div>
+                    </div>
+                    <div class="auth-stat-card">
+                        <div class="stat-word-anim">telemetria</div>
+                        <div class="stat-label">Experiência em rastreamento veicular</div>
+                    </div>
+                    <div class="auth-stat-card">
+                        <div class="stat-word-anim">rastreamento</div>
+                        <div class="stat-label">Projetos sob medida para operações complexas</div>
+                    </div>
+                    <div class="auth-stat-card">
+                        <div class="stat-word-anim font-small">software sob medida</div>
+                        <div class="stat-label">Conhecimento técnico em dispositivos, mapas, gateways e infraestrutura
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PARA QUEM É
+         ========================================== -->
+    <section class="target-section" id="target">
+        <div class="container target-grid">
+            <div class="target-left">
+                <div class="proposta-header" style="margin-bottom: 3rem;">
+                    <span class="section-tag">Para quem é</span>
+                    <h2 class="dor-title" style="font-size: clamp(2.2rem, 3.2vw, 3.8rem);">Para empresas que querem
+                        vender mais do que rastreamento.</h2>
+                    <p class="dor-desc" style="margin-top: 1rem; font-size: 1.1rem;">
+                        O My Fleet On Road é para empresas de rastreamento, segurança eletrônica e gestão de frotas que
+                        querem se diferenciar no mercado com uma plataforma própria, evolutiva e alinhada ao seu modelo
+                        comercial.
+                    </p>
+                </div>
+
+                <div class="target-list" id="target-requirements-list">
+                    <div class="target-item">
+                        <div class="target-check">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div class="target-text">querem sair de uma plataforma engessada;</div>
+                    </div>
+
+                    <div class="target-item">
+                        <div class="target-check">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div class="target-text">precisam atender clientes com demandas específicas;</div>
+                    </div>
+
+                    <div class="target-item">
+                        <div class="target-check">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div class="target-text">querem criar relatórios e módulos próprios;</div>
+                    </div>
+
+                    <div class="target-item">
+                        <div class="target-check">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div class="target-text">buscam integrar rastreamento, telemetria e gestão operacional;</div>
+                    </div>
+
+                    <div class="target-item">
+                        <div class="target-check">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div class="target-text">querem uma solução que acompanhe o crescimento da operação;</div>
+                    </div>
+
+                    <div class="target-item">
+                        <div class="target-check">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div class="target-text">precisam transformar tecnologia em diferencial comercial.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lateral animation with operation profiles -->
+            <div class="target-right-profiles" id="operation-profiles-group">
+                <div class="profile-card active" data-profile="1">
+                    <div class="profile-card-icon">🚗</div>
+                    <div class="profile-card-content">
+                        <h4>Rastreadoras</h4>
+                        <p>Plataforma modular para expandir além do white-label padrão.</p>
+                    </div>
+                </div>
+                <div class="profile-card" data-profile="2">
+                    <div class="profile-card-icon">🛡️</div>
+                    <div class="profile-card-content">
+                        <h4>Empresas de segurança eletrônica</h4>
+                        <p>Integração de alertas, pânicos e ocorrências com as centrais de monitoramento.</p>
+                    </div>
+                </div>
+                <div class="profile-card" data-profile="3">
+                    <div class="profile-card-icon">🚛</div>
+                    <div class="profile-card-content">
+                        <h4>Gestoras de frota</h4>
+                        <p>Customização completa de relatórios operacionais e controle de jornada.</p>
+                    </div>
+                </div>
+                <div class="profile-card" data-profile="4">
+                    <div class="profile-card-icon">📊</div>
+                    <div class="profile-card-content">
+                        <h4>Operações com telemetria</h4>
+                        <p>Leitura avançada do barramento CAN e comportamento de direção.</p>
+                    </div>
+                </div>
+                <div class="profile-card" data-profile="5">
+                    <div class="profile-card-icon">⚙️</div>
+                    <div class="profile-card-content">
+                        <h4>Demandas específicas</h4>
+                        <p>Criação de módulos e regras de negócio sob medida para qualquer operação.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         CTA FINAL
+         ========================================== -->
+    <section class="final-cta-section" id="final-cta">
+        <canvas class="final-cta-canvas" id="final-cta-canvas"></canvas>
+        <div class="hero-glow" style="top: -10%;"></div>
+
+        <div class="container final-cta-container">
+            <span class="section-tag" style="margin-bottom: 2rem;">ENTRE EM CONTATO</span>
+            <h2 class="final-cta-title" id="final-cta-heading">Sua operação não precisa caber em uma plataforma pronta.
+            </h2>
+            <p class="final-cta-desc" id="final-cta-description">
+                Vamos entender seus dispositivos, sua operação e seus objetivos para construir uma versão do My Fleet On
+                Road alinhada ao que sua empresa realmente precisa.
+            </p>
+
+            <a href="https://wa.me/5511999999999" target="_blank" class="btn-primary" id="final-cta-button"
+                style="margin: 0 auto; display: inline-flex;">
+                Agendar conversa
+                <span class="btn-arrow">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5 19L19 5M19 5H9M19 5V15" />
+                    </svg>
+                </span>
+            </a>
+
+            <p
+                style="font-size: 0.8rem; color: var(--color-text-muted); margin-top: 2.5rem; letter-spacing: 0.05em; text-transform: uppercase;">
+                Demonstração, homologação de equipamentos e análise de requisitos sob demanda.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER SECTION
+         ========================================== -->
+    <footer class="main-footer" id="main-footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <a href="#" class="footer-logo" aria-label="My Fleet On Road Logo">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="8" fill="none" />
+                        <line x1="50" y1="50" x2="80" y2="30" stroke="currentColor" stroke-width="8"
+                            stroke-linecap="round" />
+                        <circle cx="50" cy="50" r="8" fill="currentColor" />
+                    </svg>
+                    <span>My Fleet <span style="color: var(--color-neon-cyan);">On Road</span></span>
+                </a>
+                <span class="footer-copy">&copy; 2026 CodeScript. Todos os direitos reservados.</span>
+            </div>
+
+            <div class="footer-right" id="footer-links">
+                <a href="#">Termos de Uso</a>
+                <a href="#">Políticas de Privacidade</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
